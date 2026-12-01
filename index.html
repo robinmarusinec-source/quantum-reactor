@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kvantový Reaktor | Idle Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="logo">⚛️ KVANTOVÝ REAKTOR</div>
+    <div class="controls">
+      <button id="sound-btn" class="icon-btn" title="Zapnout/vypnout zvuk">🔊 Zvuk: ZAP</button>
+      <button id="export-btn" class="icon-btn" title="Zálohovat postup">💾 Export</button>
+      <button id="import-btn" class="icon-btn" title="Načíst zálohu">📂 Import</button>
+      <button id="reset-btn" class="icon-btn danger" title="Smazat vše">🗑️ Reset</button>
+    </div>
+  </header>
+
+  <main class="game-grid">
+    <!-- Levý panel: Reaktor a statistiky -->
+    <section class="reactor-panel">
+      <div class="stats-box">
+        <div class="energy-display"><span id="energy">0</span> <small>J</small></div>
+        <div class="sub-stats">
+          <span>⚡ Výkon: <strong id="eps">0</strong> J/s</span>
+          <span>👆 Klik: <strong id="epc">1</strong> J</span>
+          <span>🎯 Kritický zásah: <strong id="crit">5</strong> %</span>
+        </div>
+      </div>
+
+      <div class="combo-wrapper">
+        <div class="combo-label">KOMBO NÁSOBIČ: <strong id="combo-mult">1.0x</strong></div>
+        <div class="combo-bar-bg">
+          <div id="combo-bar" class="combo-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="core-container">
+        <button id="reactor-core" class="reactor-core" aria-label="Klikni na reaktor">
+          <div class="core-ring ring-1"></div>
+          <div class="core-ring ring-2"></div>
+          <div class="core-center">⚡</div>
+        </button>
+      </div>
+
+      <!-- Prestižní systém -->
+      <div class="prestige-box">
+        <div class="prestige-info">
+          <span>🌌 Temná hmota: <strong id="dark-matter">0</strong> (Bonus: +<span id="dm-bonus">0</span> %)</span>
+          <small>Restartuje energii a vylepšení výměnou za trvalý bonus (od 50 000 J).</small>
+        </div>
+        <button id="prestige-btn" class="prestige-btn" disabled>
+          Kvantový kolaps (+<span id="prestige-gain">0</span> 🌌)
+        </button>
+      </div>
+
+      <!-- Úspěchy -->
+      <div class="achievements-box">
+        <h3>🏆 Úspěchy (<span id="ach-count">0</span>/<span id="ach-total">0</span>)</h3>
+        <div id="achievements-list" class="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pravý panel: Obchod s vylepšeními -->
+    <section class="shop-panel">
+      <h2>🛠️ Vylepšení reaktoru</h2>
+      <div id="upgrades-list" class="upgrades-list"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
